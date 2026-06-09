@@ -1,0 +1,175 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    FORMAFLOW - AUTOMATED WORKFLOW                            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  STEP 1: CREATE COMPANY                                                     │
+│  ┌──────────────────────────────────────────────┐                          │
+│  │  Dashboard → Company Info → Add Company      │                          │
+│  │  Fill: Name, Type, Address, Contact Details  │                          │
+│  │  Status: 🟠 Active                            │                          │
+│  └──────────────────────────────────────────────┘                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  STEP 2: ADD DIRECTORS & SHAREHOLDERS                                       │
+│  ┌──────────────────────────────────────────────┐                          │
+│  │  Company Detail → Directors Tab              │                          │
+│  │  • Fill all director details                 │                          │
+│  │  • Upload Documents:                         │                          │
+│  │    - PAN Card                                │                          │
+│  │    - Aadhaar Card                            │                          │
+│  │    - Photo                                   │                          │
+│  │    - Signature                               │                          │
+│  │    - Address Proof                           │                          │
+│  │  • ✅ Check "Mark as Shareholder"            │                          │
+│  │    (Auto-copies to Shareholders)             │                          │
+│  │  Status: 🟠 Active                            │                          │
+│  └──────────────────────────────────────────────┘                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  STEP 3: UPLOAD KYC DOCUMENTS                                               │
+│  ┌──────────────────────────────────────────────┐                          │
+│  │  Company Detail → KYC Documents Tab          │                          │
+│  │  Upload company-level documents:             │                          │
+│  │  • MOA (Memorandum of Association)           │                          │
+│  │  • AOA (Articles of Association)             │                          │
+│  │  • Certificate of Incorporation              │                          │
+│  │  • GST Certificate                           │                          │
+│  │  • Other compliance docs                     │                          │
+│  │  Status: 🟠 Active                            │                          │
+│  └──────────────────────────────────────────────┘                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+                            ✨ AUTO-ACTION 1 ✨
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  SYSTEM AUTO-CREATES VERIFICATION RECORDS                                   │
+│  ┌──────────────────────────────────────────────┐                          │
+│  │  For each uploaded KYC document:             │                          │
+│  │  ✓ Create verification record                │                          │
+│  │  ✓ Link to document                          │                          │
+│  │  ✓ Set status: "pending"                     │                          │
+│  │  ✓ Log in audit trail                        │                          │
+│  │                                               │                          │
+│  │  Status: 🔵 Under Verification (0/5)          │                          │
+│  └──────────────────────────────────────────────┘                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  STEP 4: VERIFY DOCUMENTS                                                   │
+│  ┌──────────────────────────────────────────────┐                          │
+│  │  Company Detail → Verification Tab           │                          │
+│  │                                               │                          │
+│  │  📊 Status Summary:                           │                          │
+│  │     Total: 5 | Verified: 0 | Pending: 5      │                          │
+│  │                                               │                          │
+│  │  For each document:                          │                          │
+│  │  ├─ Review document                          │                          │
+│  │  ├─ Click "✅ Verify" if valid               │                          │
+│  │  └─ Click "❌ Reject" if invalid             │                          │
+│  │                                               │                          │
+│  │  After verifying 3:                          │                          │
+│  │  Status: 🔵 Under Verification (3/5)          │                          │
+│  └──────────────────────────────────────────────┘                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+                      User verifies last 2 documents
+                                    ↓
+                            ✨ AUTO-ACTION 2 ✨
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  SYSTEM AUTO-CREATES CLIENT                                                 │
+│  ┌──────────────────────────────────────────────┐                          │
+│  │  When ALL documents verified:                │                          │
+│  │  ✓ Check: All verifications = "verified"    │                          │
+│  │  ✓ Create client with company data:         │                          │
+│  │    • Company Name → Client Name              │                          │
+│  │    • Company Type → Client Type              │                          │
+│  │    • Copy all contact details                │                          │
+│  │    • Copy address information                │                          │
+│  │    • Copy business details                   │                          │
+│  │  ✓ Update company status:                    │                          │
+│  │    "converted_to_client"                     │                          │
+│  │  ✓ Link company ↔ client                     │                          │
+│  │  ✓ Log auto-conversion in audit trail       │                          │
+│  │  ✓ Show success notification 🎉              │                          │
+│  │                                               │                          │
+│  │  Status: ✅ Converted to Client               │                          │
+│  └──────────────────────────────────────────────┘                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  STEP 5: VIEW CLIENT                                                        │
+│  ┌──────────────────────────────────────────────┐                          │
+│  │  🎉 Success Notification:                     │                          │
+│  │  "All documents verified! Client             │                          │
+│  │   'ABC Private Limited' created!"            │                          │
+│  │                                               │                          │
+│  │  ✅ Click "View Client" button                │                          │
+│  │  OR navigate to Clients list                 │                          │
+│  │                                               │                          │
+│  │  Client record contains:                     │                          │
+│  │  • All company information                   │                          │
+│  │  • Link back to original company             │                          │
+│  │  • Verification completion date              │                          │
+│  │  • Status: Active                            │                          │
+│  └──────────────────────────────────────────────┘                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                          STATUS BADGE LEGEND                                 ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  🟠 Active                  → Company created, no KYC uploaded               ║
+║  🔵 Under Verification      → Some documents pending verification            ║
+║  🟢 All Verified           → All docs verified, conversion pending          ║
+║  ✅ Converted to Client     → Client created successfully                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                       VERIFICATION STATUS DISPLAY                            ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║                                                                              ║
+║  ┌────────────────────────────────────────────────────────────────┐        ║
+║  │ Verification Status                      ✓ Client Created      │        ║
+║  │                                                                 │        ║
+║  │ Total: 5    Verified: 5    Pending: 0    Rejected: 0          │        ║
+║  │                                                                 │        ║
+║  │ ✅ All documents are verified! Client created successfully.    │        ║
+║  │    [View Client]                                               │        ║
+║  └────────────────────────────────────────────────────────────────┘        ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         VERIFICATION TABLE VIEW                              ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  Document Type    │ Status     │ Verifier │ Date       │ Actions            ║
+║  ────────────────────────────────────────────────────────────────────────   ║
+║  PAN Card         │ 🟢 verified │ Admin   │ 2024-01-01 │ ✅ Verified       ║
+║  Aadhaar Card     │ 🟢 verified │ Admin   │ 2024-01-01 │ ✅ Verified       ║
+║  MOA              │ 🟢 verified │ Admin   │ 2024-01-01 │ ✅ Verified       ║
+║  AOA              │ 🟠 pending  │ -       │ -          │ [Verify] [Reject] ║
+║  Certificate      │ 🟠 pending  │ -       │ -          │ [Verify] [Reject] ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         KEY FEATURES SUMMARY                                 ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  ✨ Auto-create verification records on KYC upload                          ║
+║  ✨ Auto-create client when all documents verified                          ║
+║  🎨 Dynamic status badges showing current state                             ║
+║  📊 Real-time verification progress tracking                                ║
+║  🎉 Smart success notifications with client name                            ║
+║  🔗 One-click navigation to created client                                  ║
+║  📝 Complete audit trail for compliance                                     ║
+║  🔒 One-time conversion (prevents duplicates)                               ║
+║  ✅ "Mark as Shareholder" checkbox for directors                            ║
+║  📤 Multi-document upload in single dialog                                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+

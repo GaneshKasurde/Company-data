@@ -1,0 +1,25 @@
+{
+  "name": "formaflow-local",
+  "version": "2.0.0",
+  "private": true,
+  "description": "FormaFlow — KYC & Company Formation Workflow Management System",
+  "type": "commonjs",
+  "scripts": {
+    "dev:server": "node server.js",
+    "dev:client": "npm run dev --prefix client",
+    "dev": "node server.js",
+    "build": "npm run build --prefix client",
+    "start": "node server.js",
+    "install:all": "npm install && npm install --prefix client"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^4.22.2",
+    "multer": "^1.4.5-lts.1",
+    "open": "^8.4.2",
+    "uuid": "^14.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
